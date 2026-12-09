@@ -1,14 +1,26 @@
-# Buma implementation checklist — explicit opt-in
+# Full shell checklist: explicit opt-in
 
-Use this file when a user asks for "everything Buma does" in another product. It lists the shell-level behavior Buma installs once, with portable code. The product settings and their rationale are in [Buma profile](buma-profile.md); this file is the port.
+Use this file when a user wants the whole app-like shell applied to a product, not just one symptom fixed. It lists the shell-level behavior to install once, with portable code. The tuned values and their rationale are in the [tuned profile](tuned-profile.md); this file is how to apply them.
 
-## Port all of it, then report each item
+## Contents
 
-The observed failure mode was a partial port: drawers, gestures, focus, and history were fixed, while the global shell (selection, zoom, pull-to-refresh, scroll lock, orientation, keyboard in sheets) stayed browser-default. The app still felt like a website.
+- [Apply all of it, then report each item](#apply-all-of-it-then-report-each-item): the 15-row checklist
+- [Global CSS](#global-css)
+- [Shared scroll lock](#shared-scroll-lock)
+- [Pull-to-refresh fallback (iPhone)](#pull-to-refresh-fallback-iphone)
+- [Pinch guard (WebKit)](#pinch-guard-webkit)
+- [Portrait notice](#portrait-notice)
+- [Drawer numbers and keyboard](#drawer-numbers-and-keyboard)
+- [Return after background](#return-after-background)
+- [Verify](#verify)
+
+## Apply all of it, then report each item
+
+The common failure is a partial pass: drawers, gestures, focus and history get fixed, while the global shell (selection, zoom, pull-to-refresh, scroll lock, orientation, keyboard in sheets) stays browser-default. The app still feels like a website.
 
 Before reporting, mark every row below as **applied**, **deliberately different** (with the product reason), or **not applicable** (the product has no such surface). Never stop at a subset silently.
 
-| # | Area | Buma source | Done when |
+| # | Area | Where it lives | Done when |
 | --- | --- | --- | --- |
 | 1 | Viewport meta | `index.html` | `width=device-width, initial-scale=1, viewport-fit=cover`; no `maximum-scale` or `user-scalable=no` |
 | 2 | No pinch or double-tap zoom | `styles/global.css`, `lib/preventPinchZoom.ts` | `touch-action: pan-x pan-y` on every app and dialog element, plus WebKit `gesturestart`/`gesturechange` cancellation on the app root and on each open dialog |
@@ -17,16 +29,16 @@ Before reporting, mark every row below as **applied**, **deliberately different*
 | 5 | Input focus zoom | `styles/global.css` | Inputs, textareas, selects at least 16px |
 | 6 | Tap highlight and image drag | `styles/global.css` | `-webkit-tap-highlight-color: transparent`; `img { -webkit-user-drag: none }` |
 | 7 | One shared scroll lock | `lib/lockDocumentScroll.ts` | Reference-counted; fixed body at the saved position; restored after the last release |
-| 8 | Portrait-only notice | `components/PortraitOnly.tsx` | Coarse-pointer landscape shows a notice; routes stay mounted, hidden and `inert`; shares the scroll lock; focus returns |
+| 8 | Portrait-only notice | A `PortraitOnly` component | Coarse-pointer landscape shows a notice; routes stay mounted, hidden and `inert`; shares the scroll lock; focus returns |
 | 9 | Drawer gesture numbers | `lib/drawerMotion.ts` | 5px intent, 20px protected side edges, dismiss at `min(150px, 24% height)` or 28px + 0.6px/ms, velocity from the last 100ms |
-| 10 | Keyboard inside sheets | `features/signup/useFormViewport.ts` pattern | Sheets with fields follow `visualViewport`; the focused field stays visible |
-| 11 | Return after background | `useResendCooldown.ts`, `useWalletMessages.ts` | Time- or day-dependent screens refresh on `visibilitychange`/`pageshow` |
-| 12 | Selection memory by identity | Wallet/carousel restoration | Carousels and lists restore a stable id, not an index |
+| 10 | Keyboard inside sheets | A shared `useFormViewport` hook | Sheets with fields follow `visualViewport`; the focused field stays visible |
+| 11 | Return after background | Time- or day-dependent hooks (cooldowns, daily content) | Time- or day-dependent screens refresh on `visibilitychange`/`pageshow` |
+| 12 | Selection memory by identity | Carousel and list restoration | Carousels and lists restore a stable id, not an index |
 | 13 | Motion budget | `lib/motionTokens.ts` | 360ms navigation including delays; easing `cubic-bezier(0.23, 1, 0.32, 1)`; one token source for CSS and JS |
-| 14 | Focus modality | `lib/focusVisibility.ts` | Pointer vs Tab tracked for focus restoration. Buma also hides outlines everywhere: a product exception, see the profile |
+| 14 | Focus modality | `lib/focusVisibility.ts` | Pointer vs Tab tracked for focus restoration. Hiding outlines everywhere is a product exception; see the tuned profile |
 | 15 | Theme lock | `color-scheme: only light` | Only when the product has no dark mode |
 
-Rows 1–13 are the behavior people notice. Rows 14–15 are product exceptions that need the target product's own decision.
+Rows 1–13 are the behavior people notice. Rows 14–15 are product exceptions that need the target product's own decision. The paths in *Where it lives* are suggested module names; follow the target project's own structure.
 
 ## Global CSS
 
@@ -110,11 +122,11 @@ export function lockDocumentScroll() {
 }
 ```
 
-Buma also saves and restores priorities; keep that when other code writes `!important` inline styles.
+If other code writes `!important` inline styles, also save and restore each property's priority.
 
 ## Pull-to-refresh fallback (iPhone)
 
-CSS containment alone failed on the reference iPhone. Install on the app root once:
+CSS containment alone was not enough on iPhone Safari in testing. Install this on the app root once:
 
 ```ts
 export function preventPullToRefresh(surface: HTMLElement) {

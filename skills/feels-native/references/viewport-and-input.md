@@ -34,12 +34,12 @@ Use at least 16px input text as the baseline against iOS focus zoom. Do not comp
 
 Codes are strings: preserve leading zeros, paste, correction, and selection. Use one native field with a visual digit presentation when needed, rather than forcing focus across artificial digit inputs. Read code length from product rules, never a copied demo constant.
 
-`enterKeyHint` changes the offered keyboard label; implement the intended action separately. In the Buma pattern, Next focuses the next field and Done ends editing; submission belongs to the CTA. Preserve keyboard activation of that CTA. Code verification may have its own explicit complete-code rule; do not infer it from Enter or restored values.
+`enterKeyHint` changes the offered keyboard label; implement the intended action separately. A reliable pattern: Next focuses the next field and Done ends editing; submission belongs to the CTA. Preserve keyboard activation of that CTA. Code verification may have its own explicit complete-code rule; do not infer it from Enter or restored values.
 
 Keep draft restoration silent: restoring a field is not a fresh user edit. Do not lowercase or otherwise mutate user input merely because autocapitalization is disabled. Apply normalization only at an explicit domain boundary.
 
 ## Optional animated typing
 
-Use an inert visual layer over the real editor, never replace native editing. Animate inserted graphemes only. Cancel on deletion, selection, blur, scroll, resize, composition, reduced motion, or teardown. Keep long pastes, bidi text, incompatible glyph geometry, and horizontally clipped fields native. Buma caps animated paste at 32 graphemes; treat this as a tuning limit.
+Use an inert visual layer over the real editor, never replace native editing. Animate inserted graphemes only. Cancel on deletion, selection, blur, scroll, resize, composition, reduced motion, or teardown. Keep long pastes, bidi text, incompatible glyph geometry, and horizontally clipped fields native. Capping animated paste at around 32 graphemes works well; treat it as a tuning limit, not a rule.
 
 Measure only the changed range and nearby text, not an entire long textarea per frame. Test real browser input: a microtask can run between an input listener and a delegated React commit. Do not expire edit intent before the commit can consume it; clear any deferred expiration on the next edit, composition, or teardown. Synthetic events wrapped in synchronous flushing can hide this failure.

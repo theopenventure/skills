@@ -1,6 +1,6 @@
 # Validation
 
-Use the current project's commands. Do not raise quality baselines or bundle budgets to hide regressions. Documentation-only extraction does not require rebuilding the source app.
+Use the current project's commands. Do not raise quality baselines or bundle budgets to hide regressions.
 
 ## Minimum behavior matrix
 

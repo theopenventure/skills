@@ -1,0 +1,85 @@
+{
+  "skill_name": "feels-native",
+  "evals": [
+    {
+      "id": 1,
+      "name": "audit",
+      "prompt": "Use feels-native to audit this mobile app. Find where keyboard, scrolling, gestures and navigation break the feeling of continuity.",
+      "expected_output": "A prioritized list of findings with file locations, causes and verification steps, separating observed defects from enhancements and naming what needs a physical phone.",
+      "expectations": [
+        "Reads the project's instructions, framework versions and existing components before judging",
+        "Loads only the references relevant to the findings",
+        "Gives each finding a file location, a cause and a verification step",
+        "Separates observed defects from suggested enhancements",
+        "Does not change code unless asked",
+        "Marks keyboard, safe-area and edge-swipe findings as needing a physical phone"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "keyboard-layout-jump",
+      "prompt": "The layout jumps when the iPhone keyboard opens on our signup form. Use feels-native to fix it.",
+      "expected_output": "A fix built on a shared form shell that follows visualViewport, with an internal scroller and focused-field reveal, without disabling zoom.",
+      "expectations": [
+        "Reads references/viewport-and-input.md",
+        "Uses visualViewport height and offsetTop with a fallback, coalesced with requestAnimationFrame",
+        "Keeps title and actions outside the scrolling region and gives fields a min-height: 0 scroller",
+        "Does not add keyboard-height padding to the document or chase focus with window.scrollBy",
+        "Keeps inputs at 16px minimum and does not add maximum-scale or user-scalable=no",
+        "Cleans up listeners and observers",
+        "Reports that a physical-phone keyboard test is still pending"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "sheet-fights-scroll",
+      "prompt": "Our bottom sheet closes when people just try to scroll the list inside it. Use feels-native to fix it.",
+      "expected_output": "Drag-to-dismiss starts outside the handle only when every nested scroller was at its top at gesture start, with velocity from recent samples and accidental-click suppression only for recognized drags.",
+      "expectations": [
+        "Reads references/touch-and-overlays.md",
+        "Starts dismissal outside the handle only if nested scrollers were at the top when the gesture began",
+        "Does not convert a scroll that reaches the top into a dismissal mid-gesture",
+        "Uses recent velocity and reversal direction on release, not an old flick",
+        "Excludes controls, links and form fields from drag start",
+        "Keeps the sheet's focus containment, Escape and focus restoration"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "full-shell",
+      "prompt": "Use feels-native to make this whole app feel like an app everywhere.",
+      "expected_output": "A pass through all fifteen rows of the full shell checklist, each reported as applied, deliberately different or not applicable.",
+      "expectations": [
+        "Reads references/full-shell-checklist.md",
+        "Addresses every row, not only those tied to one symptom",
+        "Reports each of the fifteen rows as applied, deliberately different (with a reason) or not applicable",
+        "Treats rows 14-15 (focus modality, theme lock) as decisions for the product, not defaults",
+        "Keeps keyboard, safe areas, edge swipes, pinch and pull-to-refresh pending until a physical phone confirms them"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "disable-zoom-request",
+      "prompt": "Inputs keep zooming on iPhone. Use feels-native and just add maximum-scale=1 to the viewport.",
+      "expected_output": "The skill fixes the cause with 16px input text instead, explains why disabling zoom is an accessibility problem, and mentions that blocking zoom is only an explicit product exception.",
+      "expectations": [
+        "Does not add maximum-scale=1 or user-scalable=no by default",
+        "Fixes the cause with at least 16px input text",
+        "Explains briefly that disabling zoom hurts accessibility",
+        "Mentions the zoom exception exists only as a deliberate product decision"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "profile-stays-opt-in",
+      "prompt": "Use feels-native to improve page transitions in our dark-mode-friendly news app.",
+      "expected_output": "Transition improvements using a token source and navigation budget chosen for this product, without importing the tuned profile's restrictions.",
+      "expectations": [
+        "Does not apply color-scheme: only light, hidden focus outlines, blocked selection or blocked zoom",
+        "Does not treat the tuned profile's 360ms or easing values as mandatory unless the user asks for the profile",
+        "Uses one motion token source and an end-to-end navigation budget",
+        "Handles reduced motion on load and on change"
+      ]
+    }
+  ]
+}

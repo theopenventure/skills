@@ -2,7 +2,7 @@
 
 ## Press without hijacking activation
 
-Gate hover with `(hover: hover) and (pointer: fine)`. Keep keyboard focus visible. Use semantic buttons/links and adequate hit areas (Buma's baseline is 44px). Suppress tap highlight only when custom feedback provides a clear replacement.
+Gate hover with `(hover: hover) and (pointer: fine)`. Keep keyboard focus visible. Use semantic buttons/links and adequate hit areas (44px is a solid baseline). Suppress tap highlight only when custom feedback provides a clear replacement.
 
 Let `:active` own press feedback where possible, including keyboard Space and cancellation during scrolling. Compose a separate `scale` or nested surface with entry transforms. Exclude disabled/busy controls and avoid scaling both a parent and its active child. Keep color feedback when reduced motion removes scale.
 
@@ -10,13 +10,13 @@ Apply `user-select: none` and touch-callout suppression to controls, not all con
 
 ## Native scroll first
 
-Use native overflow and scroll snap for lists and carousels. Place `scroll-snap-align` on a stable, unscaled slot; animate the inner pressable content. Scaling the snap owner caused Buma's carousel to move when opening a drawer.
+Use native overflow and scroll snap for lists and carousels. Place `scroll-snap-align` on a stable, unscaled slot; animate the inner pressable content. Scaling the snap owner makes the carousel shift, for example when a drawer opens.
 
 Choose `touch-action` for the actual owner: native horizontal overflow must retain horizontal browser panning; a custom horizontal pointer drag can reserve horizontal motion while allowing native vertical panning. Do not copy `pan-y` onto every native carousel. Use `touch-action: none` only on a deliberately custom surface such as a crop editor, with equivalent accessible controls.
 
 Contain scroll chaining using CSS first. Introduce non-passive touch cancellation only for an observed compatibility failure or recognized custom gesture, scoped to that surface. Do not suppress all touch movement on the document.
 
-Buma's browser-refresh fallback records one touch, inspects scrollable ancestors, and cancels only cancelable, predominantly downward movement while all relevant scrollers are at the top. It excludes editing and crop surfaces, horizontal/upward/multitouch gestures, and cleans up all listeners. This does not guarantee suppression on iOS once the browser owns a noncancelable gesture. Retest from the top and from 20–40px below it. A product's own pull interaction is separate from a browser reload; give it an explicit owner and an accessible alternative.
+A scoped browser-refresh fallback records one touch, inspects scrollable ancestors, and cancels only cancelable, predominantly downward movement while all relevant scrollers are at the top. It excludes editing and crop surfaces, horizontal/upward/multitouch gestures, and cleans up all listeners. This does not guarantee suppression on iOS once the browser owns a noncancelable gesture. Retest from the top and from 20–40px below it. A product's own pull interaction is separate from a browser reload; give it an explicit owner and an accessible alternative.
 
 ## Share scroll locks
 
@@ -38,4 +38,4 @@ Keep notices inside a modal's DOM ownership. A supported manual popover/top-laye
 
 ## Photo crop example
 
-Keep custom pan/pinch confined to the crop surface. Anchor pinch at the fingers' midpoint; preserve position when changing pointer count; recompute bounds after zooming out. Provide keyboard controls and a reset. Keep file decoding/export errors recoverable and revoke temporary object URLs. Saving commits the crop; closing discards the draft. Buma uses a 2048px working image, cover as minimum zoom, 6x maximum, and a 512px square JPEG export; these are product settings, not universal requirements.
+Keep custom pan/pinch confined to the crop surface. Anchor pinch at the fingers' midpoint; preserve position when changing pointer count; recompute bounds after zooming out. Provide keyboard controls and a reset. Keep file decoding/export errors recoverable and revoke temporary object URLs. Saving commits the crop; closing discards the draft. One tested configuration uses a 2048px working image, cover as minimum zoom, 6x maximum and a 512px square JPEG export. These are product settings, not universal requirements.
