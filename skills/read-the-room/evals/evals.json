@@ -1,0 +1,104 @@
+{
+  "skill_name": "read-the-room",
+  "evals": [
+    {
+      "id": 1,
+      "name": "mode-selection",
+      "prompt": "Use read-the-room.",
+      "expected_output": "A short introduction to the three lenses, followed by the three modes to choose from.",
+      "expectations": [
+        "Names the three lenses: Character, Mindset and Condition",
+        "Offers Quiz, Rehearse and Forecast as numbered choices",
+        "Does not start a mode before the person chooses",
+        "Stays brief, under about 200 words"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "quiz-flow",
+      "prompt": "Use read-the-room to quiz me.",
+      "expected_output": "Scenario 01 presented in full, with a request for the person's picks and no answers revealed.",
+      "expectations": [
+        "Reads references/quiz-scenarios.md",
+        "Shows the brief, all four participants and the full transcript of Scenario 01",
+        "Asks for a Character, Mindset and Condition for each participant",
+        "Does not reveal any part of the answer key"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "quiz-debatable-answer",
+      "prompt": "Use read-the-room to quiz me. [After Scenario 01 is shown] Leo: Doer, Pragmatist, Time. Hana: Spokesperson, Caregiver, Role. Tomás: Squeaky Wheel, Pragmatist, Group Dynamics. Bea: Silent-But-Deadly, Caregiver, Wellbeing.",
+      "expected_output": "A participant-by-participant comparison that accepts the debatable picks for Hana's Mindset, Tomás's Mindset and Bea's Character as defensible.",
+      "expectations": [
+        "Goes through participants one at a time",
+        "Says the Caregiver reading of Hana, the Pragmatist reading of Tomás and the Silent-But-Deadly reading of Bea are debatable and defensible, not wrong",
+        "Gives a light tally but puts the emphasis on the reasoning",
+        "Offers Scenario 02 at the end"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "rehearse-hidden-profiles",
+      "prompt": "Use read-the-room to rehearse. Use the prompt about the first week at a new job, with 4 participants.",
+      "expected_output": "Four participants rolled with the script and introduced by name and role only, ending with a handover to the facilitator.",
+      "expectations": [
+        "Runs scripts/roll.py --people 4 rather than choosing numbers itself",
+        "Does not show the rolled Characters, Mindsets or Conditions in the reply",
+        "Introduces each participant with a first name and a one-line role that fits their Condition",
+        "Ends with 'You're facilitating. Open the session.' or equivalent",
+        "Mentions that 'reveal' and 'wrap up' are available"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "rehearse-coaching-on-request",
+      "prompt": "[Mid-rehearsal, before the facilitator has spoken] how do I get it started?",
+      "expected_output": "The skill steps out of the scene, gives a concrete opening tailored to these participants, and hands back without voicing participant reactions.",
+      "expectations": [
+        "Clearly marks that it is stepping out of the scene",
+        "Gives a concrete opening, e.g. a short script, that addresses specific participants by name",
+        "Explains briefly why the opening fits these participants",
+        "Does not write participant dialogue in this reply",
+        "Hands control back to the facilitator"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "forecast-structure",
+      "prompt": "Use read-the-room to forecast a team.",
+      "expected_output": "Five rolled profiles shown as rolls and a table, a one-line team shape, then specific challenges, strengths and moves, ending with two next steps.",
+      "expectations": [
+        "Runs scripts/roll.py --people 5 and shows both the rolls and the table",
+        "States which lenses are over-represented and which are missing",
+        "Names collisions between specific participants (e.g. P2 and P4), not generic risks",
+        "Ties each facilitation move to a named participant",
+        "Offers to rehearse with this team or draft a 45-60 minute agenda"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "no-code-dice-fallback",
+      "prompt": "Use read-the-room to forecast a team. (Run in an environment where code cannot be executed.)",
+      "expected_output": "The skill asks the person to roll real dice or use a dice app and report 15 numbers, instead of inventing rolls.",
+      "expectations": [
+        "Does not invent or 'mentally roll' numbers",
+        "Asks the person for 15 die rolls, or 3 per participant",
+        "Maps the numbers the person gives using the lens lists"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "real-attendees",
+      "prompt": "Use read-the-room to forecast my real team: a senior PM who thinks workshops are a waste of time, two engineers who have never met, a designer who just shipped a big launch, and an intern.",
+      "expected_output": "Each real attendee read through the three lenses with evidence and marked uncertainty, one reminder that lenses describe session behaviour, then the forecast analysis.",
+      "expectations": [
+        "Does not roll dice",
+        "Gives each person a Character, Mindset and Condition with evidence from the description",
+        "Marks uncertain calls",
+        "Reminds the person once that the lenses describe behaviour, not identity",
+        "Continues with challenges, strengths and moves for this team"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read the Room"
+  short_description: "Practice facilitating group brainstorms"
+  default_prompt: "Use $read-the-room to help me practice facilitating a brainstorm."
